@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0ea5e9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Luzzy Store — Summer Digital App Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css?v=8">
+</head>
+<body>
+  <!-- Ambient Summer Background: Sun Rays, Floating Beach Decor & Subtle Rolling Ocean Waves -->
+  <div class="summer-ambient" aria-hidden="true">
+    <div class="summer-ambient__sunburst"></div>
+    <div class="summer-ambient__cloud summer-ambient__cloud--1">☁️</div>
+    <div class="summer-ambient__cloud summer-ambient__cloud--2">☁️</div>
+    <span class="summer-floater summer-floater--1">🌴</span>
+    <span class="summer-floater summer-floater--2">🌺</span>
+    <span class="summer-floater summer-floater--3">🐚</span>
+    <span class="summer-floater summer-floater--4">☀️</span>
+    <span class="summer-floater summer-floater--5">🏖️</span>
+    <span class="summer-floater summer-floater--6">🐬</span>
+    <span class="summer-floater summer-floater--7">🍉</span>
+    <span class="summer-floater summer-floater--8">🫧</span>
+
+    <!-- Subtle Multi-Layer Moving Ocean Waves Along Bottom Horizon -->
+    <div class="ambient-ocean-waves">
+      <svg class="ambient-wave ambient-wave--back" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,64 C240,110 480,18 720,64 C960,110 1200,18 1440,64 L1440,120 L0,120 Z"></path>
+      </svg>
+      <svg class="ambient-wave ambient-wave--mid" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,48 C180,96 420,12 720,56 C1020,100 1260,20 1440,48 L1440,120 L0,120 Z"></path>
+      </svg>
+      <svg class="ambient-wave ambient-wave--front" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,76 C300,28 540,106 780,68 C1020,30 1260,98 1440,76 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Clean Single-Row Summer E-Commerce Topbar -->
+  <header class="top-navbar">
+    <div class="top-navbar__inner">
+      <div id="navBrandClick" class="nav-brand-modern" role="button" tabindex="0" title="Klik untuk info profil Luzzy Store" style="cursor:pointer;">
+        <img id="storeBannerImg" class="nav-sun-badge" style="object-fit:cover;padding:0;" src="/assets/luzzy-profile.jpg" alt="Foto Profil Luzzy Store">
+        <div class="nav-brand-text">
+          <div class="nav-title-row">
+            <h1 id="storeName">Luzzy Store</h1>
+            <span id="storeStatusPill" class="pill status--available">
+              <span class="status-dot"></span>
+              <span>OPEN</span>
+            </span>
+          </div>
+          <div class="nav-brand-sub">Summer App &amp; AI Premium Catalog</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="openDrawerBtn" type="button" class="btn btn--soft btn--sm">🏖️ Info &amp; Grup</button>
+        <a id="chatOwnerBtn" href="https://wa.me/6285778605532" target="_blank" rel="noopener" class="btn btn--primary btn--sm">💬 Chat Owner</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Tropical Summer Beach Hero Banner with Rolling Ocean Waves & Netflix Spotlight -->
+    <section class="summer-hero">
+      <div class="summer-hero__sun" aria-hidden="true"></div>
+      <div class="summer-hero__palm summer-hero__palm--left" aria-hidden="true">🌴</div>
+      <div class="summer-hero__palm summer-hero__palm--right" aria-hidden="true">🌺</div>
+      <div class="summer-hero__seagulls" aria-hidden="true">🕊️ ✧ ☀️</div>
+      <div class="summer-hero__grid">
+        <div>
+          <div class="hero-tag-row">
+            <span class="pill pill--sun">🏖️ SUMMER SPECIAL DEALS</span>
+            <span id="productsCountPill" class="pill" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.35);">33 Aplikasi Ready</span>
+          </div>
+          <h2 id="heroHeadline">Langganan Aplikasi Premium &amp; AI Harga Pelajar ☀️🌊</h2>
+          <p id="storeTagline">Netflix, CapCut Pro, Canva Lifetime, Spotify, ChatGPT Plus, Claude AI &amp; 30+ aplikasi resmi bergaransi penuh.</p>
+          <div class="hero-cta-row">
+            <button id="openCustomOrderModalBtn" type="button" class="btn btn--sun">🛒 Form Order Cepat</button>
+            <a id="joinGroupTopBtn" href="https://chat.whatsapp.com/EzkrWpC4fap1KgFkUoERKC?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,0.92);color:var(--ocean-dark);">👥 Gabung Grup WA</a>
+            <button id="copyCatalogLinkBtn" type="button" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:1.5px solid rgba(255,255,255,0.4);">🔗 Salin Link</button>
+          </div>
+        </div>
+
+        <!-- Spotlight Card: NETFLIX 4 Packages -->
+        <div class="hero-spotlight">
+          <div class="hero-spotlight__head">
+            <div class="netflix-logo-pill">
+              <span class="netflix-n">N</span>
+              <span>NETFLIX 4K UHD</span>
+            </div>
+            <span class="prod-badge" style="background:#fee2e2;color:#b91c1c;">🔥 Paling Laris</span>
+          </div>
+          <div class="netflix-tiers">
+            <button type="button" class="netflix-tier-btn" data-quick-netflix="Netflix 1P 2U" data-price="Rp 22.000">
+              <span class="netflix-tier-name">1P 2U (Sharing)</span>
+              <span class="netflix-tier-price">Rp 22.000</span>
+            </button>
+            <button type="button" class="netflix-tier-btn" data-quick-netflix="Netflix 1P 1U" data-price="Rp 34.000">
+              <span class="netflix-tier-name">1P 1U (Best Seller)</span>
+              <span class="netflix-tier-price">Rp 34.000</span>
+            </button>
+            <button type="button" class="netflix-tier-btn" data-quick-netflix="Netflix Semi Private" data-price="Rp 35.000">
+              <span class="netflix-tier-name">Semi Private</span>
+              <span class="netflix-tier-price">Rp 35.000</span>
+            </button>
+            <button type="button" class="netflix-tier-btn" data-quick-netflix="Netflix Private" data-price="Rp 165.000">
+              <span class="netflix-tier-name">Private (1 Akun)</span>
+              <span class="netflix-tier-price">Rp 165.000</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Layer Rolling Ocean Waves SVG -->
+      <div class="hero-waves" aria-hidden="true">
+        <svg class="hero-wave-svg hero-wave-svg--back" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,56 C240,108 480,12 720,60 C960,108 1200,16 1440,56 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.28)"></path>
+        </svg>
+        <svg class="hero-wave-svg hero-wave-svg--mid" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,72 C280,22 520,106 760,64 C1000,22 1240,98 1440,72 L1440,120 L0,120 Z" fill="rgba(254,240,138,0.38)"></path>
+        </svg>
+        <svg class="hero-wave-svg hero-wave-svg--front" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,64 C220,104 460,28 720,68 C980,108 1220,34 1440,64 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.68)"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Announcement Banner -->
+    <section id="announcementBox" class="announcement" hidden>
+      <span style="font-size:1.2rem;" aria-hidden="true">🏖️</span>
+      <div id="announcementText"></div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="catalog-toolbar">
+      <div class="toolbar-top">
+        <div class="search-bar-wrap">
+          <input id="productSearchInput" class="search-input" type="search" placeholder="🔍 Cari aplikasi... (Netflix, Disney, CapCut, Canva, Spotify, ChatGPT, Claude, Viu...)">
+        </div>
+      </div>
+      <nav id="productCategoryTabs" class="tabs-bar" aria-label="Filter kategori aplikasi"></nav>
+    </section>
+
+    <!-- App Store Cards Showcase -->
+    <section id="productsGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- Full-Width 3-Column Deep Ocean Summer Footer (Completely Different from Camilla Store) -->
+  <footer class="ocean-footer">
+    <div class="ocean-footer__wave" aria-hidden="true">
+      <svg class="footer-wave-svg footer-wave-svg--back" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,44 C240,98 480,10 720,56 C960,102 1200,14 1440,44 L1440,120 L0,120 Z" fill="rgba(14, 165, 233, 0.32)"></path>
+      </svg>
+      <svg class="footer-wave-svg footer-wave-svg--front" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,64 C280,18 520,106 760,60 C1000,14 1240,96 1440,64 L1440,120 L0,120 Z" fill="#082f49"></path>
+      </svg>
+    </div>
+    <div class="ocean-footer__inner">
+      <div class="ocean-footer__grid">
+        <div class="ocean-footer__col">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <img id="footerAvatarImg" src="/assets/luzzy-profile.jpg" alt="Luzzy Store" style="width:40px;height:40px;border-radius:12px;object-fit:cover;border:2px solid #7dd3fc;">
+            <h3 id="footerStoreTitle" style="margin:0;font-size:1.2rem;font-weight:900;color:#fff;">Luzzy Store</h3>
+          </div>
+          <p id="footerBioDesc" style="margin:0 0 10px;font-size:0.84rem;color:#bae6fd;line-height:1.6;">
+            Pusat langganan Aplikasi Premium (Netflix, CapCut, Canva, Spotify, ChatGPT, Claude AI, Gemini) harga pelajar, proses kilat &amp; bergaransi.
+          </p>
+          <div id="footerHoursText" style="font-size:0.78rem;font-weight:700;color:#fef08a;">
+            🕒 Setiap Hari • 08.00 - 23.00 WIB
+          </div>
+        </div>
+
+        <div class="ocean-footer__col">
+          <h4 class="ocean-footer__heading">Kategori Katalog</h4>
+          <div class="ocean-footer__links">
+            <button type="button" class="footer-cat-link" data-footer-cat="streaming">🎬 Streaming Film &amp; Anime</button>
+            <button type="button" class="footer-cat-link" data-footer-cat="editing">🎨 Edit Foto, Video &amp; Desain</button>
+            <button type="button" class="footer-cat-link" data-footer-cat="music">🎧 Musik &amp; Audio</button>
+            <button type="button" class="footer-cat-link" data-footer-cat="ai">🤖 AI &amp; Produktivitas</button>
+          </div>
+        </div>
+
+        <div class="ocean-footer__col">
+          <h4 class="ocean-footer__heading">Kontak &amp; Komunitas</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:0.84rem;color:#e0f2fe;">
+              👑 Owner: <strong id="footerOwnerName">Luzzy</strong> (<span id="footerOwnerWa">0857-7860-5532</span>)
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+              <a id="footerChatBtn" href="https://wa.me/6285778605532" target="_blank" rel="noopener" class="btn btn--sun btn--sm">💬 Chat WA Owner</a>
+              <a id="footerGroupBtn" href="https://chat.whatsapp.com/EzkrWpC4fap1KgFkUoERKC?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="btn btn--primary btn--sm">👥 Gabung Grup WA</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ocean-footer__bottom">
+        <span id="footerNote">© 2026 Luzzy Store • Summer Digital App Catalog ☀️🌊</span>
+        <a href="/admin" class="ocean-admin-link">🔒 Admin Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Summer Cart Bar -->
+  <div id="floatingCart" class="floating-cart" hidden>
+    <div class="floating-cart__info">
+      <div class="floating-cart__title">🏖️ KERANJANG PESANAN (<span id="cartCountText">0</span> APLIKASI)</div>
+      <div id="cartItemsPreview" class="floating-cart__items"></div>
+    </div>
+    <div style="display:flex;gap:6px;flex:none;">
+      <button id="clearCartBtn" type="button" class="btn btn--outline btn--sm">Reset</button>
+      <button id="checkoutCartBtn" type="button" class="btn btn--sun btn--sm">Pesan via WA ☀️</button>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">🛒 Form Order Luzzy Store</h3>
+        <button id="closeOrderModal" type="button" class="btn btn--outline btn--sm">Tutup ✕</button>
+      </div>
+      <form id="confirmForm" class="form-grid">
+        <div class="field field--full">
+          <label for="waProduct">Aplikasi yang Diorder</label>
+          <input id="waProduct" class="input" type="text" maxlength="200" placeholder="Contoh: Netflix 1P 1U (Rp 34.000)" required>
+        </div>
+        <div class="field field--full">
+          <label for="waSender">Nama Pemesan</label>
+          <input id="waSender" class="input" type="text" maxlength="60" placeholder="Masukkan nama kamu" required>
+        </div>
+        <div class="field field--full">
+          <label for="waNote">Catatan Tambahan (Opsional)</label>
+          <input id="waNote" class="input" type="text" maxlength="160" placeholder="Contoh: Perpanjang / akun baru">
+        </div>
+        <div class="field field--full">
+          <button type="submit" class="btn btn--primary btn--block">Kirim Pesanan ke WhatsApp Owner ☀️🌊</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Side Drawer for Store Info & Community (Completely Different from Camilla's Bio Modal) -->
+  <div id="bioModal" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="bioModalStoreName">
+    <aside class="info-drawer">
+      <div class="info-drawer__top">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img id="bioModalAvatar" src="/assets/luzzy-profile.jpg" alt="Foto Profil Luzzy Store" style="width:64px;height:64px;border-radius:18px;object-fit:cover;border:2.5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,0.25);flex:none;">
+          <div>
+            <span class="pill pill--sun">🏖️ OFFICIAL STORE PROFILE</span>
+            <h3 id="bioModalStoreName" style="margin:6px 0 2px;font-size:1.3rem;font-weight:900;color:#fff;">Luzzy Store</h3>
+            <div id="bioModalQuote" style="font-size:0.78rem;font-weight:700;color:#bae6fd;">Fresh Summer Deals • Safe &amp; Trusted 100% 🌊☀️</div>
+          </div>
+        </div>
+        <button id="closeBioModal" type="button" class="drawer-close-btn">✕</button>
+      </div>
+
+      <div class="info-drawer__body">
+        <div class="drawer-section">
+          <div class="drawer-label">TENTANG STORE</div>
+          <p id="bioModalDesc" style="margin:0;font-size:0.86rem;font-weight:600;color:var(--ocean-mid);line-height:1.6;"></p>
+        </div>
+
+        <div class="drawer-stats-grid">
+          <div class="drawer-stat-box">
+            <span class="drawer-stat-label">👑 Owner</span>
+            <strong id="bioModalOwnerName">Luzzy</strong>
+          </div>
+          <div class="drawer-stat-box">
+            <span class="drawer-stat-label">🕒 Operasional</span>
+            <strong id="bioModalHours">08.00 - 23.00 WIB</strong>
+          </div>
+          <div class="drawer-stat-box" style="grid-column:1/-1;">
+            <span class="drawer-stat-label">📍 Layanan</span>
+            <strong id="bioModalLocation">Indonesia • Trusted Digital App Store</strong>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="drawer-label">KONTAK LANGSUNG OWNER</div>
+          <div class="drawer-contact-card">
+            <div>
+              <div style="font-size:0.74rem;color:var(--ocean-muted);font-weight:700;">WhatsApp Resmi</div>
+              <div id="bioModalOwnerPhone" style="font-size:1rem;font-weight:900;color:var(--ocean-dark);">0857-7860-5532</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="bioCopyPhoneBtn" type="button" class="btn btn--soft btn--sm">Salin</button>
+              <a id="bioChatOwnerBtn" href="https://wa.me/6285778605532" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Chat WA ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="bioGroupBox" class="drawer-section">
+          <div class="drawer-label" id="bioModalGroupName">LINK KOMUNITAS &amp; INFO</div>
+          <div class="drawer-community-stack">
+            <a id="bioModalGroupBtn" href="https://chat.whatsapp.com/EzkrWpC4fap1KgFkUoERKC?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="drawer-link-tile">
+              <span>👥 Gabung Grup WhatsApp</span>
+              <span>↗</span>
+            </a>
+            <a id="bioModalChannelBtn" href="#" target="_blank" rel="noopener" class="drawer-link-tile">
+              <span>📢 Saluran WhatsApp</span>
+              <span>↗</span>
+            </a>
+            <a id="bioModalTestimoniBtn" href="#" target="_blank" rel="noopener" class="drawer-link-tile">
+              <span>⭐ Channel Testimoni</span>
+              <span>↗</span>
+            </a>
+            <a id="bioModalAntreanBtn" href="#" target="_blank" rel="noopener" class="drawer-link-tile">
+              <span>📋 Cek Status Antrean</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js?v=8"></script>
+</body>
+</html>

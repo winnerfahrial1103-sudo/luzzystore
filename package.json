@@ -1,0 +1,10 @@
+{
+  "name": "luzzy-store-payment",
+  "version": "1.0.0",
+  "description": "Summer light-blue payment page and digital app catalog for Luzzy Store",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

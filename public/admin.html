@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#082f49">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Luzzy Console — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css?v=8">
+</head>
+<body class="admin-body">
+  <!-- Split-Screen Summer Ocean Login View -->
+  <section id="loginView" class="admin-login-wrapper" hidden>
+    <div class="admin-login-card">
+      <div class="admin-login-card__art">
+        <span class="pill pill--sun">☀️ LUZZY CONSOLE v2</span>
+        <h2>Kelola Katalog Aplikasi Premium Lebih Cepat 🌊</h2>
+        <p>Atur harga Netflix, Canva, CapCut, Spotify, ChatGPT, status stok, hingga link komunitas dari satu dashboard modern.</p>
+        <a href="/" class="btn btn--soft btn--sm" style="align-self:flex-start;">← Lihat Katalog Customer</a>
+      </div>
+      <div class="admin-login-card__form">
+        <h3>Masuk sebagai Admin 🔒</h3>
+        <p style="margin:4px 0 18px;font-size:0.83rem;color:var(--ocean-muted);font-weight:600;">
+          Masukkan password admin Luzzy Store untuk melanjutkan.
+        </p>
+        <form id="loginForm" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="field">
+            <label for="loginPassword">Password Admin</label>
+            <input id="loginPassword" class="input" type="password" placeholder="Masukkan password..." required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Buka Luzzy Console ↗</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modern Sidebar SaaS Admin Console (Completely Different from Camilla Store) -->
+  <div id="dashboardView" class="admin-console" hidden>
+    <!-- Left Deep-Ocean Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">
+        <img id="adminSidebarAvatar" class="nav-sun-badge" style="object-fit:cover;padding:0;" src="/assets/luzzy-profile.jpg" alt="Luzzy Store">
+        <div>
+          <div style="font-size:1.05rem;font-weight:900;color:#fff;letter-spacing:-0.01em;">Luzzy Console</div>
+          <div style="font-size:0.72rem;font-weight:700;color:#7dd3fc;">Summer App Manager</div>
+        </div>
+      </div>
+
+      <nav class="admin-sidebar__nav" aria-label="Menu Admin">
+        <button type="button" class="admin-nav-item is-active" data-admin-tab="catalog">
+          <span>📦</span>
+          <span>Katalog Aplikasi</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-admin-tab="store">
+          <span>🏪</span>
+          <span>Profil &amp; Pengumuman</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-admin-tab="community">
+          <span>👥</span>
+          <span>Komunitas &amp; Bio</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-admin-tab="shortcuts">
+          <span>🔗</span>
+          <span>Shortcut Link</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-admin-tab="security">
+          <span>🔑</span>
+          <span>Ganti Password</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <a href="/" target="_blank" rel="noopener" class="admin-ext-btn">↗ Buka Web Customer</a>
+        <button id="logoutBtn" type="button" class="admin-logout-btn">Keluar Sesi</button>
+      </div>
+    </aside>
+
+    <!-- Main Right Workspace -->
+    <main class="admin-workspace">
+      <!-- Workspace Top Header & KPI Cards -->
+      <header class="admin-workspace__head">
+        <div>
+          <h1 id="workspaceTitle" style="margin:0;font-size:1.35rem;font-weight:900;color:var(--ocean-dark);">📦 Katalog Aplikasi &amp; Harga</h1>
+          <p id="adminUpdatedText" style="margin:2px 0 0;font-size:0.79rem;font-weight:700;color:var(--ocean-muted);">Sinkronisasi aktif</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button id="addProductBtn" type="button" class="btn btn--primary">＋ Tambah Aplikasi Baru</button>
+        </div>
+      </header>
+
+      <div id="defaultPassBanner" class="alert-banner" hidden>
+        <span>⚠️ Password masih default (<code>luzzy123</code>). Segera amankan akun di tab Keamanan!</span>
+        <button id="bannerChangePassBtn" type="button" class="btn btn--primary btn--sm">Ubah Password</button>
+      </div>
+
+      <!-- 4 KPI Stat Cards -->
+      <section class="admin-kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-card__label">Total Produk</span>
+          <strong id="kpiTotalCount" class="kpi-card__val">0</strong>
+          <span class="kpi-card__sub">Aplikasi terdaftar</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-card__label">Stok Ready</span>
+          <strong id="kpiReadyCount" class="kpi-card__val" style="color:#0f764a;">0</strong>
+          <span class="kpi-card__sub">Ditampilkan di web</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-card__label">Stok Off / Habis</span>
+          <strong id="kpiHiddenCount" class="kpi-card__val" style="color:#be123c;">0</strong>
+          <span class="kpi-card__sub">Disembunyikan</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-card__label">Status Toko Cepat</span>
+          <select id="quickStoreStatus" class="select" style="margin-top:4px;padding:6px 10px;font-size:0.82rem;font-weight:800;">
+            <option value="open">🟢 OPEN (Buka)</option>
+            <option value="busy">🟡 BUSY (Antre)</option>
+            <option value="closed">🔴 CLOSED (Tutup)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- TAB 1: KATALOG APLIKASI (Inventory Table View) -->
+      <section id="tabPanelCatalog" class="admin-tab-panel">
+        <div class="inventory-box">
+          <div class="inventory-toolbar">
+            <div id="adminCategoryPills" class="tabs-bar" style="margin:0;"></div>
+            <input id="adminProductSearch" class="input admin-search-input" type="search" placeholder="🔍 Filter nama / harga aplikasi...">
+          </div>
+          <div id="adminProductsList" class="inventory-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROFIL & PENGUMUMAN TOKO -->
+      <section id="tabPanelStore" class="admin-tab-panel" hidden>
+        <div class="inventory-box" style="padding:20px;">
+          <h3 style="margin:0 0 14px;font-size:1.05rem;font-weight:900;">🏪 Identitas Toko &amp; Banner Pengumuman</h3>
+          <form id="settingsStoreForm" class="form-grid">
+            <div class="field field--full">
+              <label>Foto Profil Store (Otomatis tersimpan saat memilih foto baru)</label>
+              <div class="upload-row">
+                <img id="setBannerPreview" class="upload-preview" src="/assets/luzzy-profile.jpg" alt="Preview Foto Profil">
+                <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;">
+                  <input id="setBannerFile" class="input" type="file" accept="image/png,image/jpeg,image/webp">
+                  <input id="setBannerImage" class="input" type="text" placeholder="/assets/luzzy-profile.jpg">
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="setStoreName">Nama Store</label>
+              <input id="setStoreName" class="input" type="text" maxlength="60" required>
+            </div>
+            <div class="field">
+              <label for="setOpStatus">Status Operasional</label>
+              <select id="setOpStatus" class="select">
+                <option value="open">OPEN • Ready &amp; Fast Respon ☀️</option>
+                <option value="busy">BUSY • Proses Sedikit Padat 🌊</option>
+                <option value="closed">CLOSED • Tutup Sementara 🏖️</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="setTagline">Sub-Judul / Tagline Hero Banner</label>
+              <input id="setTagline" class="input" type="text" maxlength="140">
+            </div>
+            <div class="field">
+              <label for="setOwnerPhone">Nomor HP Owner (Format Lokal)</label>
+              <input id="setOwnerPhone" class="input" type="text" maxlength="25" placeholder="085778605532">
+            </div>
+            <div class="field">
+              <label for="setWhatsapp">Nomor WhatsApp Order (Format 628...)</label>
+              <input id="setWhatsapp" class="input" type="text" maxlength="25" placeholder="6285778605532">
+            </div>
+            <div class="field field--full">
+              <label for="setAnnouncement">Teks Pengumuman di Bawah Hero Banner</label>
+              <textarea id="setAnnouncement" class="textarea" maxlength="300"></textarea>
+            </div>
+            <div class="field field--full">
+              <label for="setFooter">Teks Copyright Footer</label>
+              <input id="setFooter" class="input" type="text" maxlength="140">
+            </div>
+            <div class="field field--full" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <label class="checkbox-row">
+                <input id="setShowAnnouncement" type="checkbox">
+                <span>Tampilkan strip pengumuman di katalog</span>
+              </label>
+              <button type="submit" class="btn btn--primary">Simpan Profil Toko 💾</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: KOMUNITAS & BIO DRAWER -->
+      <section id="tabPanelCommunity" class="admin-tab-panel" hidden>
+        <div class="inventory-box" style="padding:20px;">
+          <h3 style="margin:0 0 14px;font-size:1.05rem;font-weight:900;">👥 Pengaturan Laci Info (Drawer) &amp; Link Komunitas</h3>
+          <form id="settingsCommunityForm" class="form-grid">
+            <div class="field">
+              <label for="setBioOwnerName">Nama Owner / Admin</label>
+              <input id="setBioOwnerName" class="input" type="text" maxlength="60" placeholder="Luzzy">
+            </div>
+            <div class="field">
+              <label for="setBioQuote">Slogan Singkat Store</label>
+              <input id="setBioQuote" class="input" type="text" maxlength="140">
+            </div>
+            <div class="field field--full">
+              <label for="setBioDesc">Deskripsi Tentang Luzzy Store (Tampil di Drawer &amp; Footer)</label>
+              <textarea id="setBioDesc" class="textarea" maxlength="400"></textarea>
+            </div>
+            <div class="field">
+              <label for="setBioHours">Jam Operasional</label>
+              <input id="setBioHours" class="input" type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="setBioLocation">Lokasi / Info Layanan</label>
+              <input id="setBioLocation" class="input" type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="setWaGroupName">Judul Bagian Komunitas</label>
+              <input id="setWaGroupName" class="input" type="text" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="setWaGroupUrl">Link Grup WhatsApp</label>
+              <input id="setWaGroupUrl" class="input" type="url" maxlength="500">
+            </div>
+            <div class="field">
+              <label for="setWaChannelUrl">Link Saluran WA (Opsional)</label>
+              <input id="setWaChannelUrl" class="input" type="url" maxlength="500">
+            </div>
+            <div class="field">
+              <label for="setTestimoniUrl">Link Testimoni (Opsional)</label>
+              <input id="setTestimoniUrl" class="input" type="url" maxlength="500">
+            </div>
+            <div class="field field--full">
+              <label for="setAntreanUrl">Link Cek Antrean (Opsional)</label>
+              <input id="setAntreanUrl" class="input" type="url" maxlength="500">
+            </div>
+            <div class="field field--full" style="align-items:flex-end;">
+              <button type="submit" class="btn btn--primary">Simpan Info &amp; Komunitas 💾</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: SHORTCUT LINKS -->
+      <section id="tabPanelShortcuts" class="admin-tab-panel" hidden>
+        <div class="inventory-box" style="padding:20px;">
+          <h3 style="margin:0 0 6px;font-size:1.05rem;font-weight:900;">🔗 Daftar Shortcut Link Katalog</h3>
+          <p style="margin:0 0 16px;font-size:0.83rem;color:var(--ocean-muted);font-weight:600;">
+            Salin link di bawah ini untuk dikirim ke bio WhatsApp, Instagram, atau langsung ke chat customer.
+          </p>
+          <div class="shortcut-cards-grid">
+            <div class="shortcut-tile">
+              <div>
+                <strong>🛍️ Katalog Utama</strong>
+                <code>/produk</code>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" data-copy-shortcut="/produk">Salin Link</button>
+            </div>
+            <div class="shortcut-tile">
+              <div>
+                <strong>🎬 Khusus Streaming &amp; Film</strong>
+                <code>/produk/streaming</code>
+              </div>
+              <button type="button" class="btn btn--soft btn--sm" data-copy-shortcut="/produk/streaming">Salin Link</button>
+            </div>
+            <div class="shortcut-tile">
+              <div>
+                <strong>🎨 Khusus Edit Foto &amp; Video</strong>
+                <code>/produk/editing</code>
+              </div>
+              <button type="button" class="btn btn--soft btn--sm" data-copy-shortcut="/produk/editing">Salin Link</button>
+            </div>
+            <div class="shortcut-tile">
+              <div>
+                <strong>🎧 Khusus Musik &amp; Audio</strong>
+                <code>/produk/music</code>
+              </div>
+              <button type="button" class="btn btn--soft btn--sm" data-copy-shortcut="/produk/music">Salin Link</button>
+            </div>
+            <div class="shortcut-tile">
+              <div>
+                <strong>🤖 Khusus AI &amp; Produktivitas</strong>
+                <code>/produk/ai</code>
+              </div>
+              <button type="button" class="btn btn--soft btn--sm" data-copy-shortcut="/produk/ai">Salin Link</button>
+            </div>
+            <div class="shortcut-tile">
+              <div>
+                <strong>🛒 Langsung Buka Form Order</strong>
+                <code>/order</code>
+              </div>
+              <button type="button" class="btn btn--soft btn--sm" data-copy-shortcut="/order">Salin Link</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: KEAMANAN PASSWORD -->
+      <section id="tabPanelSecurity" class="admin-tab-panel" hidden>
+        <div class="inventory-box" style="padding:20px;max-width:480px;">
+          <h3 style="margin:0 0 12px;font-size:1.05rem;font-weight:900;">🔑 Ganti Password Admin</h3>
+          <form id="passwordForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field">
+              <label for="oldPassword">Password Saat Ini</label>
+              <input id="oldPassword" class="input" type="password" required autocomplete="current-password">
+            </div>
+            <div class="field">
+              <label for="newPassword">Password Baru (Minimal 6 karakter)</label>
+              <input id="newPassword" class="input" type="password" minlength="6" required autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn--primary">Perbarui Password 🔒</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit / Create Product Modal -->
+  <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Tambah / Edit Aplikasi</h3>
+        <button id="closeProductModal" type="button" class="btn btn--outline btn--sm">Tutup ✕</button>
+      </div>
+      <form id="productForm" class="form-grid">
+        <input id="pId" type="hidden">
+        <div class="field">
+          <label for="pName">Nama Aplikasi / Paket</label>
+          <input id="pName" class="input" type="text" maxlength="80" placeholder="Contoh: Netflix 1P 1U" required>
+        </div>
+        <div class="field">
+          <label for="pCategory">Kategori</label>
+          <select id="pCategory" class="select">
+            <option value="streaming">🎬 Streaming &amp; Film</option>
+            <option value="editing">🎨 Edit Foto &amp; Video</option>
+            <option value="music">🎧 Musik &amp; Audio</option>
+            <option value="ai">🤖 AI &amp; Produktivitas</option>
+            <option value="other">🌊 Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pPriceText">Harga (contoh: Rp 34.000)</label>
+          <input id="pPriceText" class="input" type="text" maxlength="45" placeholder="Rp 34.000" required>
+        </div>
+        <div class="field">
+          <label for="pBadge">Label Badge (contoh: Best Seller / Lifetime)</label>
+          <input id="pBadge" class="input" type="text" maxlength="35" placeholder="Ready">
+        </div>
+        <div class="field field--full">
+          <label>Upload Ikon / Logo Custom (Opsional — otomatis pakai ikon brand jika kosong)</label>
+          <div class="upload-row">
+            <img id="pLogoPreview" class="upload-preview" src="/assets/luzzy-avatar.svg" alt="Preview Logo" hidden>
+            <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;">
+              <input id="pLogoFile" class="input" type="file" accept="image/png,image/jpeg,image/webp">
+              <div style="display:flex;gap:6px;">
+                <input id="pLogoImageUrl" class="input" type="text" placeholder="Kosongkan untuk ikon brand otomatis">
+                <button id="pClearLogoBtn" type="button" class="btn btn--outline btn--sm">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="field field--full">
+          <label for="pDesc">Deskripsi Singkat</label>
+          <input id="pDesc" class="input" type="text" maxlength="200" placeholder="Keterangan singkat paket/garansi">
+        </div>
+        <div class="field field--full" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <label class="checkbox-row">
+            <input id="pAvailable" type="checkbox" checked>
+            <span>Stok Ready (Tampilkan di katalog customer)</span>
+          </label>
+          <button type="submit" class="btn btn--primary">Simpan Aplikasi 💾</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/admin.js?v=6"></script>
+</body>
+</html>
